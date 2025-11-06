@@ -1,15 +1,17 @@
-# Dockerfile para app Flask simple
+# Imagen base
 FROM python:3.10-slim
 
+# Directorio de trabajo
 WORKDIR /app
 
-# Instalar dependencias
-COPY requirements.txt requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Copiar el código
+# Copiar archivos
 COPY . .
 
+# Instalar Flask
+RUN pip install flask
+
+# Exponer el puerto
 EXPOSE 5000
 
+# Comando por defecto
 CMD ["python", "app.py"]
